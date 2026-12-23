@@ -48,6 +48,7 @@
     curl
     discord
     fastfetch
+    file
     fzf
     gh
     helix
