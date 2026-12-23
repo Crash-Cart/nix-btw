@@ -25,3 +25,4 @@ nix
 - Niri Config - just the way I like it.
 - zshrc - with preferences, aliases, and such
 - nvim - see [my nvim config](https://github.com/Crash-Cart/nvim)
+- ghostty - I wanna see my wallpaper!

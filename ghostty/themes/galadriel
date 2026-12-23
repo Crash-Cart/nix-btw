@@ -1,0 +1,29 @@
+# ~/.config/ghostty/themes/galadriel
+# Gold accent, warm dark background, copper hair, waterfall blue
+
+background = #17140e
+foreground = #ebe2d3
+cursor-color = #e3c76f
+cursor-text = #17140e
+selection-background = #524619
+selection-foreground = #f7e7b4
+
+# black, red, green, yellow, blue, magenta, cyan, white
+palette = 0=#2a261d
+palette = 1=#e8734a
+palette = 2=#a3b56b
+palette = 3=#e3c76f
+palette = 4=#86b0c9
+palette = 5=#c79bb5
+palette = 6=#8fc4b7
+palette = 7=#d2c8b6
+
+# bright variants
+palette = 8=#857b69
+palette = 9=#ff9670
+palette = 10=#bfd188
+palette = 11=#f7de8d
+palette = 12=#a9cee3
+palette = 13=#e0b8d0
+palette = 14=#b0e0d4
+palette = 15=#faf3e6

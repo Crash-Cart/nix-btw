@@ -1,0 +1,32 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct", // Ghostty needs a PNG for this
+    "source": "~/.config/fastfetch/nixos_trans.png",
+    "width": 24,
+    "padding": { "top": 1, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "#e3c76f", // gold
+      "title": "#e8734a", // copper
+      "output": "#ebe2d3", // cream
+      "separator": "#857b69" // muted
+    }
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "wm",
+    "cpu",
+    "gpu",
+    "memory",
+    "physicalmemory",
+    "disk",
+    "localip",
+    "break"
+  ]
+}

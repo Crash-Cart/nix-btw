@@ -116,6 +116,6 @@ extract() {
 }
 
 # ── Prompt ───────────────────────────────────────────
-fastfetch #-l nixos_old_small
+fastfetch 
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
