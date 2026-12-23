@@ -1,0 +1,311 @@
+systemd-analyze blame:
+1.575s systemd-networkd.service
+1.558s dev-zram0.swap
+ 514ms libvirtd.service
+ 272ms dev-nvme0n1p2.device
+ 160ms systemd-modules-load.service
+ 156ms user@1000.service
+ 124ms systemd-udev-trigger.service
+ 118ms upower.service
+  79ms systemd-tmpfiles-setup-dev-early.service
+  52ms accounts-daemon.service
+  50ms systemd-userdbd.service
+  45ms systemd-journald.service
+  44ms systemd-resolved.service
+  35ms systemd-hostnamed.service
+  35ms systemd-sysctl.service
+  35ms systemd-vconsole-setup.service
+  31ms polkit.service
+  28ms systemd-tmpfiles-setup.service
+  26ms home.mount
+  25ms systemd-rfkill.service
+  23ms cups.service
+  23ms systemd-logind.service
+  23ms user-runtime-dir@1000.service
+  21ms systemd-journal-flush.service
+  20ms systemd-udevd.service
+  20ms lightdm.service
+  20ms rtkit-daemon.service
+  20ms systemd-random-seed.service
+  18ms systemd-journalctl.socket
+  18ms systemd-zram-setup@zram0.service
+  15ms systemd-timesyncd.service
+  14ms boot.mount
+  11ms dev-hugepages.mount
+  11ms dev-mqueue.mount
+  10ms systemd-machined.service
+  10ms sys-kernel-debug.mount
+  10ms alsa-restore.service
+  10ms sys-kernel-config.mount
+  10ms sys-kernel-tracing.mount
+   9ms sys-fs-fuse-connections.mount
+   9ms kmod-static-nodes.service
+   8ms dbus-broker.service
+   8ms systemd-tmpfiles-setup-dev.service
+   7ms systemd-networkd-persistent-storage.service
+   7ms systemd-network-generator.service
+   6ms systemd-remount-fs.service
+   6ms systemd-udev-load-credentials.service
+   5ms systemd-binfmt.service
+   4ms systemd-update-utmp.service
+   4ms tmp.mount
+   4ms systemd-userdb-load-credentials.service
+   4ms systemd-user-sessions.service
+   4ms systemd-validatefs@home.service
+   3ms proc-sys-fs-binfmt_misc.mount
+ 631us systemd-factory-reset.socket
+ 618us polkit-agent-helper.socket
+ 572us sshd-unix-local.socket
+ 401us systemd-coredump.socket
+ 389us systemd-mute-console.socket
+ 351us systemd-ask-password.socket
+ 290us systemd-bootctl.socket
+ 284us systemd-repart.socket
+ 252us systemd-sysext.socket
+ 234us systemd-creds.socket
+  72us dirmngr@etc-pacman.d-gnupg.socket
+  46us gpg-agent-browser@etc-pacman.d-gnupg.socket
+  43us systemd-importd.socket
+  37us cups.socket
+  31us gpg-agent-extra@etc-pacman.d-gnupg.socket
+  29us keyboxd@etc-pacman.d-gnupg.socket
+  28us gpg-agent-ssh@etc-pacman.d-gnupg.socket
+  28us gpg-agent@etc-pacman.d-gnupg.socket
+  21us systemd-machined.socket
+  20us dbus.socket
+  18us systemd-hostnamed.socket
+  17us libvirtd.socket
+  15us systemd-journald-dev-log.socket
+  15us virtlogd.socket
+  13us systemd-networkd-varlink.socket
+  12us systemd-resolved-monitor.socket
+  12us systemd-logind-varlink.socket
+  12us systemd-userdbd.socket
+  11us virtlockd.socket
+  11us systemd-networkd-resolve-hook.socket
+  11us systemd-journald.socket
+  10us systemd-udevd-varlink.socket
+  10us virtlogd-admin.socket
+  10us dm-event.socket
+  10us libvirtd-admin.socket
+  10us systemd-udevd-control.socket
+   9us virtlockd-admin.socket
+   9us libvirtd-ro.socket
+   8us systemd-resolved-varlink.socket
+   8us systemd-rfkill.socket
+   6us systemd-networkd.socket
+   5us systemd-networkd-varlink-metrics.socket
+   4us systemd-udevd-kernel.socket
+
+systemd-analyze critical-chain: 
+
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @3.033s
+└─multi-user.target @3.033s
+  └─libvirtd.service @2.518s +514ms
+    └─systemd-machined.service @2.506s +10ms
+      └─basic.target @2.500s
+        └─dbus-broker.service @2.485s +8ms
+          └─dbus.socket @2.479s +20us
+            └─sysinit.target @2.477s
+              └─systemd-update-utmp.service @2.472s +4ms
+                └─systemd-tmpfiles-setup.service @2.441s +28ms
+                  └─local-fs.target @2.438s
+                    └─systemd-validatefs@home.service @2.433s +4ms
+                      └─home.mount @2.406s +26ms
+                        └─dev-nvme0n1p3.device @872ms
+\ndmesg -T | grep -i usb:\n
+[Sun Apr 19 19:19:43 2026] ACPI: bus type USB registered
+[Sun Apr 19 19:19:43 2026] usbcore: registered new interface driver usbfs
+[Sun Apr 19 19:19:43 2026] usbcore: registered new interface driver hub
+[Sun Apr 19 19:19:43 2026] usbcore: registered new device driver usb
+[Sun Apr 19 19:19:45 2026] xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 1
+[Sun Apr 19 19:19:45 2026] xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 2
+[Sun Apr 19 19:19:45 2026] xhci_hcd 0000:00:14.0: Host supports USB 3.2 Enhanced SuperSpeed
+[Sun Apr 19 19:19:45 2026] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.19
+[Sun Apr 19 19:19:45 2026] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sun Apr 19 19:19:45 2026] usb usb1: Product: xHCI Host Controller
+[Sun Apr 19 19:19:45 2026] usb usb1: Manufacturer: Linux 6.19.11-arch1-1 xhci-hcd
+[Sun Apr 19 19:19:45 2026] usb usb1: SerialNumber: 0000:00:14.0
+[Sun Apr 19 19:19:45 2026] hub 1-0:1.0: USB hub found
+[Sun Apr 19 19:19:45 2026] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.19
+[Sun Apr 19 19:19:45 2026] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sun Apr 19 19:19:45 2026] usb usb2: Product: xHCI Host Controller
+[Sun Apr 19 19:19:45 2026] usb usb2: Manufacturer: Linux 6.19.11-arch1-1 xhci-hcd
+[Sun Apr 19 19:19:45 2026] usb usb2: SerialNumber: 0000:00:14.0
+[Sun Apr 19 19:19:45 2026] hub 2-0:1.0: USB hub found
+[Sun Apr 19 19:19:45 2026] xhci_hcd 0000:05:00.0: new USB bus registered, assigned bus number 3
+[Sun Apr 19 19:19:45 2026] xhci_hcd 0000:05:00.0: new USB bus registered, assigned bus number 4
+[Sun Apr 19 19:19:45 2026] xhci_hcd 0000:05:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+[Sun Apr 19 19:19:45 2026] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.19
+[Sun Apr 19 19:19:45 2026] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sun Apr 19 19:19:45 2026] usb usb3: Product: xHCI Host Controller
+[Sun Apr 19 19:19:45 2026] usb usb3: Manufacturer: Linux 6.19.11-arch1-1 xhci-hcd
+[Sun Apr 19 19:19:45 2026] usb usb3: SerialNumber: 0000:05:00.0
+[Sun Apr 19 19:19:45 2026] hub 3-0:1.0: USB hub found
+[Sun Apr 19 19:19:45 2026] usb usb4: We don't know the algorithms for LPM for this host, disabling LPM.
+[Sun Apr 19 19:19:45 2026] usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.19
+[Sun Apr 19 19:19:45 2026] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sun Apr 19 19:19:45 2026] usb usb4: Product: xHCI Host Controller
+[Sun Apr 19 19:19:45 2026] usb usb4: Manufacturer: Linux 6.19.11-arch1-1 xhci-hcd
+[Sun Apr 19 19:19:45 2026] usb usb4: SerialNumber: 0000:05:00.0
+[Sun Apr 19 19:19:45 2026] hub 4-0:1.0: USB hub found
+[Sun Apr 19 19:19:45 2026] usbcore: registered new interface driver usbserial_generic
+[Sun Apr 19 19:19:45 2026] usbserial: USB Serial support registered for generic
+[Sun Apr 19 19:19:45 2026] usbcore: registered new interface driver usbhid
+[Sun Apr 19 19:19:45 2026] usbhid: USB HID core driver
+[Sun Apr 19 19:19:45 2026] usb 1-1: new full-speed USB device number 2 using xhci_hcd
+[Sun Apr 19 19:19:45 2026] usb 3-1: new high-speed USB device number 2 using xhci_hcd
+[Sun Apr 19 19:19:45 2026] usb 1-1: New USB device found, idVendor=046d, idProduct=c548, bcdDevice= 5.04
+[Sun Apr 19 19:19:45 2026] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:19:45 2026] usb 1-1: Product: USB Receiver
+[Sun Apr 19 19:19:45 2026] usb 1-1: Manufacturer: Logitech
+[Sun Apr 19 19:19:45 2026] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.0/0003:046D:C548.0001/input/input3
+[Sun Apr 19 19:19:45 2026] hid-generic 0003:046D:C548.0001: input,hidraw0: USB HID v1.11 Keyboard [Logitech USB Receiver] on usb-0000:00:14.0-1/input0
+[Sun Apr 19 19:19:45 2026] input: Logitech USB Receiver Mouse as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.0002/input/input4
+[Sun Apr 19 19:19:45 2026] input: Logitech USB Receiver Consumer Control as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.0002/input/input5
+[Sun Apr 19 19:19:45 2026] usb 2-4: new SuperSpeed USB device number 2 using xhci_hcd
+[Sun Apr 19 19:19:45 2026] input: Logitech USB Receiver System Control as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.0002/input/input6
+[Sun Apr 19 19:19:45 2026] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.0002/input/input7
+[Sun Apr 19 19:19:45 2026] hid-generic 0003:046D:C548.0002: input,hiddev96,hidraw1: USB HID v1.11 Mouse [Logitech USB Receiver] on usb-0000:00:14.0-1/input1
+[Sun Apr 19 19:19:45 2026] hid-generic 0003:046D:C548.0003: hiddev97,hidraw2: USB HID v1.11 Device [Logitech USB Receiver] on usb-0000:00:14.0-1/input2
+[Sun Apr 19 19:19:45 2026] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.3/0003:046D:C548.0004/input/input8
+[Sun Apr 19 19:19:45 2026] hid-generic 0003:046D:C548.0004: input,hidraw3: USB HID v1.11 Device [Logitech USB Receiver] on usb-0000:00:14.0-1/input3
+[Sun Apr 19 19:19:45 2026] usb 2-4: New USB device found, idVendor=0bda, idProduct=0411, bcdDevice= 1.01
+[Sun Apr 19 19:19:45 2026] usb 2-4: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:19:45 2026] usb 2-4: Product: USB3.2 Hub
+[Sun Apr 19 19:19:45 2026] usb 2-4: Manufacturer: Generic
+[Sun Apr 19 19:19:45 2026] hub 2-4:1.0: USB hub found
+[Sun Apr 19 19:19:45 2026] usb 3-1: New USB device found, idVendor=2109, idProduct=2822, bcdDevice=90.14
+[Sun Apr 19 19:19:45 2026] usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Sun Apr 19 19:19:45 2026] usb 3-1: Product: USB2.0 Hub             
+[Sun Apr 19 19:19:45 2026] usb 3-1: Manufacturer: VIA Labs, Inc.         
+[Sun Apr 19 19:19:45 2026] usb 3-1: SerialNumber: 000000001
+[Sun Apr 19 19:19:45 2026] hub 3-1:1.0: USB hub found
+[Sun Apr 19 19:19:46 2026] usb 1-4: new high-speed USB device number 3 using xhci_hcd
+[Sun Apr 19 19:19:46 2026] usb 1-4: New USB device found, idVendor=0fd9, idProduct=0084, bcdDevice= 1.30
+[Sun Apr 19 19:19:46 2026] usb 1-4: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Sun Apr 19 19:19:46 2026] usb 1-4: Product: Stream Deck Plus
+[Sun Apr 19 19:19:46 2026] usb 1-4: Manufacturer: Elgato
+[Sun Apr 19 19:19:46 2026] usb 1-4: SerialNumber: A00WA5031JFQ7M
+[Sun Apr 19 19:19:46 2026] input: Elgato Stream Deck Plus as /devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.0/0003:0FD9:0084.0005/input/input9
+[Sun Apr 19 19:19:46 2026] hid-generic 0003:0FD9:0084.0005: input,hidraw4: USB HID v1.10 Device [Elgato Stream Deck Plus] on usb-0000:00:14.0-4/input0
+[Sun Apr 19 19:19:46 2026] usb 2-5: new SuperSpeed USB device number 3 using xhci_hcd
+[Sun Apr 19 19:19:46 2026] usb 2-5: New USB device found, idVendor=05e3, idProduct=0620, bcdDevice=65.75
+[Sun Apr 19 19:19:46 2026] usb 2-5: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:19:46 2026] usb 2-5: Product: USB3.1 Hub
+[Sun Apr 19 19:19:46 2026] usb 2-5: Manufacturer: GenesysLogic
+[Sun Apr 19 19:19:46 2026] hub 2-5:1.0: USB hub found
+[Sun Apr 19 19:19:46 2026] usb 1-5: new high-speed USB device number 4 using xhci_hcd
+[Sun Apr 19 19:19:46 2026] usb 4-1: new SuperSpeed USB device number 2 using xhci_hcd
+[Sun Apr 19 19:19:46 2026] usb 4-1: New USB device found, idVendor=2109, idProduct=0822, bcdDevice=90.14
+[Sun Apr 19 19:19:46 2026] usb 4-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Sun Apr 19 19:19:46 2026] usb 4-1: Product: USB3.1 Hub             
+[Sun Apr 19 19:19:46 2026] usb 4-1: Manufacturer: VIA Labs, Inc.         
+[Sun Apr 19 19:19:46 2026] usb 4-1: SerialNumber: 000000001
+[Sun Apr 19 19:19:46 2026] hub 4-1:1.0: USB hub found
+[Sun Apr 19 19:19:46 2026] usb 1-5: New USB device found, idVendor=0bda, idProduct=5411, bcdDevice= 1.01
+[Sun Apr 19 19:19:46 2026] usb 1-5: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:19:46 2026] usb 1-5: Product: USB2.1 Hub
+[Sun Apr 19 19:19:46 2026] usb 1-5: Manufacturer: Generic
+[Sun Apr 19 19:19:46 2026] hub 1-5:1.0: USB hub found
+[Sun Apr 19 19:19:46 2026] usb 1-6: new high-speed USB device number 5 using xhci_hcd
+[Sun Apr 19 19:19:46 2026] usb 1-6: New USB device found, idVendor=05e3, idProduct=0610, bcdDevice=65.75
+[Sun Apr 19 19:19:46 2026] usb 1-6: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:19:46 2026] usb 1-6: Product: USB2.1 Hub
+[Sun Apr 19 19:19:46 2026] usb 1-6: Manufacturer: GenesysLogic
+[Sun Apr 19 19:19:46 2026] hub 1-6:1.0: USB hub found
+[Sun Apr 19 19:19:46 2026] usb 1-11: new high-speed USB device number 6 using xhci_hcd
+[Sun Apr 19 19:19:47 2026] usb 1-11: New USB device found, idVendor=05e3, idProduct=0608, bcdDevice=60.90
+[Sun Apr 19 19:19:47 2026] usb 1-11: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[Sun Apr 19 19:19:47 2026] usb 1-11: Product: USB2.0 Hub
+[Sun Apr 19 19:19:47 2026] usb 3-1.2: new full-speed USB device number 3 using xhci_hcd
+[Sun Apr 19 19:19:47 2026] hub 1-11:1.0: USB hub found
+[Sun Apr 19 19:19:47 2026] usb 1-12: new high-speed USB device number 7 using xhci_hcd
+[Sun Apr 19 19:19:47 2026] usb 3-1.2: not running at top speed; connect to a high speed hub
+[Sun Apr 19 19:19:47 2026] usb 3-1.2: New USB device found, idVendor=10f5, idProduct=2262, bcdDevice= 1.00
+[Sun Apr 19 19:19:47 2026] usb 3-1.2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Sun Apr 19 19:19:47 2026] usb 3-1.2: Product: Stealth 700PC Gen 3
+[Sun Apr 19 19:19:47 2026] usb 3-1.2: Manufacturer: Turtle Beach Corp
+[Sun Apr 19 19:19:47 2026] usb 3-1.2: SerialNumber: 0000000000000001
+[Sun Apr 19 19:19:47 2026] input: Turtle Beach Corp Stealth 700PC Gen 3 Consumer Control as /devices/pci0000:00/0000:00:1d.0/0000:05:00.0/usb3/3-1/3-1.2/3-1.2:1.3/0003:10F5:2262.0006/input/input11
+[Sun Apr 19 19:19:47 2026] usb 1-12: New USB device found, idVendor=05e3, idProduct=0608, bcdDevice=60.90
+[Sun Apr 19 19:19:47 2026] usb 1-12: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[Sun Apr 19 19:19:47 2026] usb 1-12: Product: USB2.0 Hub
+[Sun Apr 19 19:19:47 2026] hub 1-12:1.0: USB hub found
+[Sun Apr 19 19:19:47 2026] input: Turtle Beach Corp Stealth 700PC Gen 3 as /devices/pci0000:00/0000:00:1d.0/0000:05:00.0/usb3/3-1/3-1.2/3-1.2:1.3/0003:10F5:2262.0006/input/input12
+[Sun Apr 19 19:19:47 2026] hid-generic 0003:10F5:2262.0006: input,hiddev98,hidraw5: USB HID v1.10 Device [Turtle Beach Corp Stealth 700PC Gen 3] on usb-0000:05:00.0-1.2/input3
+[Sun Apr 19 19:19:47 2026] usb 1-11.2: new high-speed USB device number 8 using xhci_hcd
+[Sun Apr 19 19:19:47 2026] usb 1-11.2: New USB device found, idVendor=3151, idProduct=4035, bcdDevice= 1.03
+[Sun Apr 19 19:19:47 2026] usb 1-11.2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:19:47 2026] usb 1-11.2: Product: Akko Keyboard
+[Sun Apr 19 19:19:47 2026] usb 1-11.2: Manufacturer:       
+[Sun Apr 19 19:19:47 2026] input:        Akko Keyboard as /devices/pci0000:00/0000:00:14.0/usb1/1-11/1-11.2/1-11.2:1.0/0003:3151:4035.0007/input/input13
+[Sun Apr 19 19:19:47 2026] hid-generic 0003:3151:4035.0007: input,hidraw6: USB HID v1.11 Keyboard [       Akko Keyboard] on usb-0000:00:14.0-11.2/input0
+[Sun Apr 19 19:19:47 2026] input:        Akko Keyboard Consumer Control as /devices/pci0000:00/0000:00:14.0/usb1/1-11/1-11.2/1-11.2:1.1/0003:3151:4035.0008/input/input14
+[Sun Apr 19 19:19:47 2026] usb 1-13: new full-speed USB device number 9 using xhci_hcd
+[Sun Apr 19 19:19:47 2026] input:        Akko Keyboard System Control as /devices/pci0000:00/0000:00:14.0/usb1/1-11/1-11.2/1-11.2:1.1/0003:3151:4035.0008/input/input15
+[Sun Apr 19 19:19:47 2026] input:        Akko Keyboard as /devices/pci0000:00/0000:00:14.0/usb1/1-11/1-11.2/1-11.2:1.1/0003:3151:4035.0008/input/input16
+[Sun Apr 19 19:19:47 2026] input:        Akko Keyboard Mouse as /devices/pci0000:00/0000:00:14.0/usb1/1-11/1-11.2/1-11.2:1.1/0003:3151:4035.0008/input/input17
+[Sun Apr 19 19:19:47 2026] input:        Akko Keyboard as /devices/pci0000:00/0000:00:14.0/usb1/1-11/1-11.2/1-11.2:1.1/0003:3151:4035.0008/input/input18
+[Sun Apr 19 19:19:47 2026] input:        Akko Keyboard as /devices/pci0000:00/0000:00:14.0/usb1/1-11/1-11.2/1-11.2:1.1/0003:3151:4035.0008/input/input19
+[Sun Apr 19 19:19:47 2026] hid-generic 0003:3151:4035.0008: input,hiddev99,hidraw7: USB HID v1.11 Keyboard [       Akko Keyboard] on usb-0000:00:14.0-11.2/input1
+[Sun Apr 19 19:19:47 2026] hid-generic 0003:3151:4035.0009: hiddev100,hidraw8: USB HID v1.11 Device [       Akko Keyboard] on usb-0000:00:14.0-11.2/input2
+[Sun Apr 19 19:19:47 2026] usb 1-13: New USB device found, idVendor=048d, idProduct=5702, bcdDevice= 0.01
+[Sun Apr 19 19:19:47 2026] usb 1-13: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:19:47 2026] usb 1-13: Product: ITE Device
+[Sun Apr 19 19:19:47 2026] usb 1-13: Manufacturer: ITE Tech. Inc.
+[Sun Apr 19 19:19:47 2026] hid-generic 0003:048D:5702.000A: hiddev101,hidraw9: USB HID v1.12 Device [ITE Tech. Inc. ITE Device] on usb-0000:00:14.0-13/input0
+[Sun Apr 19 19:19:47 2026] usb 1-12.2: new full-speed USB device number 10 using xhci_hcd
+[Sun Apr 19 19:19:47 2026] usb 1-12.2: New USB device found, idVendor=0cf2, idProduct=7750, bcdDevice= 1.00
+[Sun Apr 19 19:19:47 2026] usb 1-12.2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Sun Apr 19 19:19:47 2026] usb 1-12.2: Product: LianLi
+[Sun Apr 19 19:19:47 2026] usb 1-12.2: Manufacturer: ENE
+[Sun Apr 19 19:19:47 2026] usb 1-12.2: SerialNumber: 6243168001
+[Sun Apr 19 19:19:47 2026] hid-generic 0003:0CF2:7750.000B: hiddev102,hidraw10: USB HID v1.11 Device [ENE LianLi] on usb-0000:00:14.0-12.2/input1
+[Sun Apr 19 19:19:47 2026] usb 1-14: new high-speed USB device number 11 using xhci_hcd
+[Sun Apr 19 19:19:53 2026] usb 1-14: device descriptor read/64, error -110
+[Sun Apr 19 19:20:09 2026] usb 1-14: device descriptor read/64, error -110
+[Sun Apr 19 19:20:09 2026] usb 1-14: new high-speed USB device number 12 using xhci_hcd
+[Sun Apr 19 19:20:14 2026] usb 1-14: device descriptor read/64, error -110
+[Sun Apr 19 19:20:19 2026] usb 3-1.2: USB disconnect, device number 3
+[Sun Apr 19 19:20:30 2026] usb 1-14: device descriptor read/64, error -110
+[Sun Apr 19 19:20:30 2026] usb usb1-port14: attempt power cycle
+[Sun Apr 19 19:20:30 2026] usb 1-12.3: new full-speed USB device number 13 using xhci_hcd
+[Sun Apr 19 19:20:30 2026] usb 1-12.3: New USB device found, idVendor=1b1c, idProduct=0c10, bcdDevice= 0.09
+[Sun Apr 19 19:20:30 2026] usb 1-12.3: New USB device strings: Mfr=1, Product=6, SerialNumber=128
+[Sun Apr 19 19:20:30 2026] usb 1-12.3: Product: Commander PRO
+[Sun Apr 19 19:20:30 2026] usb 1-12.3: Manufacturer: Corsair
+[Sun Apr 19 19:20:30 2026] usb 1-12.3: SerialNumber: 180500A30302081F
+[Sun Apr 19 19:20:30 2026] hid-generic 0003:1B1C:0C10.000C: hiddev98,hidraw5: USB HID v1.11 Device [Corsair Commander PRO] on usb-0000:00:14.0-12.3/input0
+[Sun Apr 19 19:20:31 2026] usb 1-14: new high-speed USB device number 14 using xhci_hcd
+[Sun Apr 19 19:20:42 2026] usb 1-14: device not accepting address 14, error -62
+[Sun Apr 19 19:20:42 2026] usb 1-14: new high-speed USB device number 15 using xhci_hcd
+[Sun Apr 19 19:20:53 2026] usb 1-14: device not accepting address 15, error -62
+[Sun Apr 19 19:20:53 2026] usb usb1-port14: unable to enumerate USB device
+[Sun Apr 19 19:20:53 2026] usb 1-12.4: new high-speed USB device number 16 using xhci_hcd
+[Sun Apr 19 19:20:53 2026] usb 1-12.4: New USB device found, idVendor=05e3, idProduct=0610, bcdDevice=60.60
+[Sun Apr 19 19:20:53 2026] usb 1-12.4: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[Sun Apr 19 19:20:53 2026] usb 1-12.4: Product: USB2.0 Hub
+[Sun Apr 19 19:20:53 2026] hub 1-12.4:1.0: USB hub found
+[Sun Apr 19 19:20:55 2026] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.3/0003:046D:C548.0004/input/input22
+[Sun Apr 19 19:20:55 2026] hid-multitouch 0003:046D:C548.0004: input,hidraw3: USB HID v1.11 Device [Logitech USB Receiver] on usb-0000:00:14.0-1/input3
+[Sun Apr 19 19:20:55 2026] corsair-cpro 0003:1B1C:0C10.000C: hidraw5: USB HID v1.11 Device [Corsair Commander PRO] on usb-0000:00:14.0-12.3/input0
+[Sun Apr 19 19:25:09 2026] usb 1-1: USB disconnect, device number 2
+[Sun Apr 19 19:25:12 2026] usb 1-1: new full-speed USB device number 17 using xhci_hcd
+[Sun Apr 19 19:25:12 2026] usb 1-1: New USB device found, idVendor=046d, idProduct=c548, bcdDevice= 5.04
+[Sun Apr 19 19:25:12 2026] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sun Apr 19 19:25:12 2026] usb 1-1: Product: USB Receiver
+[Sun Apr 19 19:25:12 2026] usb 1-1: Manufacturer: Logitech
+[Sun Apr 19 19:25:12 2026] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.0/0003:046D:C548.000D/input/input37
+[Sun Apr 19 19:25:12 2026] hid-generic 0003:046D:C548.000D: input,hidraw0: USB HID v1.11 Keyboard [Logitech USB Receiver] on usb-0000:00:14.0-1/input0
+[Sun Apr 19 19:25:12 2026] input: Logitech USB Receiver Mouse as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.000E/input/input38
+[Sun Apr 19 19:25:12 2026] input: Logitech USB Receiver Consumer Control as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.000E/input/input39
+[Sun Apr 19 19:25:12 2026] input: Logitech USB Receiver System Control as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.000E/input/input40
+[Sun Apr 19 19:25:12 2026] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.1/0003:046D:C548.000E/input/input41
+[Sun Apr 19 19:25:12 2026] hid-generic 0003:046D:C548.000E: input,hiddev96,hidraw1: USB HID v1.11 Mouse [Logitech USB Receiver] on usb-0000:00:14.0-1/input1
+[Sun Apr 19 19:25:12 2026] hid-generic 0003:046D:C548.000F: hiddev97,hidraw2: USB HID v1.11 Device [Logitech USB Receiver] on usb-0000:00:14.0-1/input2
+[Sun Apr 19 19:25:12 2026] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.3/0003:046D:C548.0010/input/input42
+[Sun Apr 19 19:25:12 2026] hid-multitouch 0003:046D:C548.0010: input,hidraw3: USB HID v1.11 Device [Logitech USB Receiver] on usb-0000:00:14.0-1/input3
